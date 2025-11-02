@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Future Price</title>
+</head>
+<body>
+    <h1>Predict Future Price</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Months Ahead:</label>
+        <input type="number" name="months_ahead" min="1" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Price after {{ months }} month(s): {{ prediction }}</h2>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">Error: {{ error }}</p>
+    {% endif %}
+</body>
+</html>
